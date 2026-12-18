@@ -22,7 +22,46 @@
 
     <div id="statusMessage" class="banner no-print" role="status" aria-live="polite" hidden></div>
 
-    <section id="editorSection" class="editor-section no-print">
+    <div class="workspace-grid">
+      <div class="sheet-column">
+        <div class="actions-bar no-print">
+          <button id="copyShareBtn" type="button" class="btn btn-primary">Copy share link</button>
+          <button id="printBtn" type="button" class="btn btn-secondary">Print</button>
+          <button id="clearSheetBtn" type="button" class="btn btn-danger">Clear sheet</button>
+        </div>
+
+        <section id="callSheetView" class="call-sheet card" aria-label="Call sheet">
+          <div class="sheet-header">
+            <h2>Call Sheet</h2>
+            <dl class="shoot-summary">
+              <div>
+                <dt>Date</dt>
+                <dd id="viewDate">—</dd>
+              </div>
+              <div>
+                <dt>Location</dt>
+                <dd id="viewLocation">—</dd>
+              </div>
+              <div>
+                <dt>General Call</dt>
+                <dd id="viewCall">—</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="sheet-block">
+            <h3>Scenes (by time)</h3>
+            <div id="viewScenesList" class="sheet-list"></div>
+          </div>
+
+          <div class="sheet-block">
+            <h3>Cast (by call time)</h3>
+            <div id="viewCastList" class="sheet-list"></div>
+          </div>
+        </section>
+      </div>
+
+      <section id="editorSection" class="editor-section no-print">
       <div class="card">
         <h2>1. Shoot Day</h2>
         <form id="shootForm" novalidate>
@@ -97,42 +136,7 @@
         </form>
       </div>
     </section>
-
-    <div class="actions-bar no-print">
-      <button id="copyShareBtn" type="button" class="btn btn-primary">Copy share link</button>
-      <button id="printBtn" type="button" class="btn btn-secondary">Print</button>
-      <button id="clearSheetBtn" type="button" class="btn btn-danger">Clear sheet</button>
     </div>
-
-    <section id="callSheetView" class="call-sheet card" aria-label="Call sheet">
-      <div class="sheet-header">
-        <h2>Call Sheet</h2>
-        <dl class="shoot-summary">
-          <div>
-            <dt>Date</dt>
-            <dd id="viewDate">—</dd>
-          </div>
-          <div>
-            <dt>Location</dt>
-            <dd id="viewLocation">—</dd>
-          </div>
-          <div>
-            <dt>General Call</dt>
-            <dd id="viewCall">—</dd>
-          </div>
-        </dl>
-      </div>
-
-      <div class="sheet-block">
-        <h3>Scenes (by time)</h3>
-        <div id="viewScenesList" class="sheet-list"></div>
-      </div>
-
-      <div class="sheet-block">
-        <h3>Cast (by call time)</h3>
-        <div id="viewCastList" class="sheet-list"></div>
-      </div>
-    </section>
   </main>
 </body>
 </html>

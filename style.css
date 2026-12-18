@@ -37,6 +37,50 @@ body {
   padding: 12px;
 }
 
+.workspace-grid {
+  display: flex;
+  flex-direction: column;
+}
+
+.editor-section {
+  order: 1;
+}
+
+.sheet-column {
+  order: 2;
+  min-width: 0;
+}
+
+@media (min-width: 860px) {
+  .container {
+    max-width: 1120px;
+  }
+
+  .workspace-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .sheet-column {
+    grid-column: 1;
+    order: 0;
+  }
+
+  .editor-section {
+    grid-column: 2;
+    order: 0;
+  }
+
+  .workspace-grid:has(.editor-section[hidden]) .sheet-column {
+    grid-column: 1 / -1;
+    max-width: 720px;
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+
 .card {
   background: #ffffff;
   border: 1px solid #dcdfe4;
