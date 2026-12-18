@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Call Sheet</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="logic.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="app-header no-print">
+    <h1>Film Call Sheet</h1>
+    <p class="subtitle">Simple schedule for cast and crew</p>
+  </header>
+
+  <main class="container">
+    <div id="sharedBanner" class="banner banner-info no-print" hidden>
+      <p>You are viewing a read-only shared call sheet. Your own saved sheet is untouched.</p>
+      <a id="createOwnLink" class="btn btn-secondary" href="#">Create your own sheet</a>
+    </div>
+
+    <div id="statusMessage" class="banner no-print" role="status" aria-live="polite" hidden></div>
+
+    <section id="editorSection" class="editor-section no-print">
+      <div class="card">
+        <h2>1. Shoot Day</h2>
+        <form id="shootForm" novalidate>
+          <div class="field">
+            <label for="shootDate">Date *</label>
+            <input id="shootDate" type="date" required>
+          </div>
+          <div class="field">
+            <label for="shootLocation">Location *</label>
+            <input id="shootLocation" type="text" placeholder="e.g. Studio B, 14 Oak St" required>
+          </div>
+          <div class="field">
+            <label for="shootCall">General Call Time *</label>
+            <input id="shootCall" type="time" required>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>2. Scenes</h2>
+        <form id="sceneForm" novalidate>
+          <div class="field-row">
+            <div class="field field-small">
+              <label for="sceneNumber">Scene # *</label>
+              <input id="sceneNumber" type="text" placeholder="e.g. 12A" required>
+            </div>
+            <div class="field field-small">
+              <label for="sceneTime">Time *</label>
+              <input id="sceneTime" type="time" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="sceneDesc">Short Description *</label>
+            <input id="sceneDesc" type="text" placeholder="e.g. Kitchen argument" required>
+          </div>
+          <div class="btn-row">
+            <button id="sceneSubmitBtn" type="submit" class="btn btn-primary">Add Scene</button>
+            <button id="sceneCancelBtn" type="button" class="btn btn-secondary" hidden>Cancel Edit</button>
+          </div>
+        </form>
+
+        <details class="paste-details">
+          <summary>Paste scene list</summary>
+          <p class="hint">One scene per line: <code>scene, description, HH:MM</code> (descriptions may include commas).</p>
+          <textarea id="pasteScenesBox" rows="4" placeholder="12, Kitchen argument, 09:30&#10;14, Rainy street, part 2, 11:15"></textarea>
+          <button id="pasteScenesBtn" type="button" class="btn btn-secondary">Add Pasted Scenes</button>
+          <div id="pasteErrors" class="paste-errors" hidden></div>
+        </details>
+      </div>
+
+      <div class="card">
+        <h2>3. Cast</h2>
+        <form id="castForm" novalidate>
+          <div class="field">
+            <label for="castName">Actor Name *</label>
+            <input id="castName" type="text" placeholder="e.g. Maya Lin" required>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="castCharacter">Character *</label>
+              <input id="castCharacter" type="text" placeholder="e.g. Detective Cole" required>
+            </div>
+            <div class="field field-small">
+              <label for="castCallTime">Call Time *</label>
+              <input id="castCallTime" type="time" required>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button id="castSubmitBtn" type="submit" class="btn btn-primary">Add Cast</button>
+            <button id="castCancelBtn" type="button" class="btn btn-secondary" hidden>Cancel Edit</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <div class="actions-bar no-print">
+      <button id="copyShareBtn" type="button" class="btn btn-primary">Copy share link</button>
+      <button id="printBtn" type="button" class="btn btn-secondary">Print</button>
+      <button id="clearSheetBtn" type="button" class="btn btn-danger">Clear sheet</button>
+    </div>
+
+    <section id="callSheetView" class="call-sheet card" aria-label="Call sheet">
+      <div class="sheet-header">
+        <h2>Call Sheet</h2>
+        <dl class="shoot-summary">
+          <div>
+            <dt>Date</dt>
+            <dd id="viewDate">—</dd>
+          </div>
+          <div>
+            <dt>Location</dt>
+            <dd id="viewLocation">—</dd>
+          </div>
+          <div>
+            <dt>General Call</dt>
+            <dd id="viewCall">—</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="sheet-block">
+        <h3>Scenes (by time)</h3>
+        <div id="viewScenesList" class="sheet-list"></div>
+      </div>
+
+      <div class="sheet-block">
+        <h3>Cast (by call time)</h3>
+        <div id="viewCastList" class="sheet-list"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
