@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Call Sheet Logic Tests</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 720px;
+      margin: 20px auto;
+      padding: 0 14px;
+      color: #1a1d21;
+    }
+    .summary {
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .pass { background: #e6f4ea; color: #145c2e; }
+    .fail { background: #fce8e6; color: #8c1d18; }
+    ul { list-style: none; padding: 0; }
+    li {
+      padding: 10px 12px;
+      border: 1px solid #dcdfe4;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+  </style>
+  <script src="logic.js"></script>
+</head>
+<body>
+  <h1>Call Sheet Tests</h1>
+  <div id="summary" class="summary">Running...</div>
+  <ul id="results"></ul>
+
+  <script>
+    (function () {
+      "use strict";
+      var L = window.CallSheetLogic;
+      var tests = [];
+
+      function test(name, fn) {
+        tests.push({ name: name, fn: fn });
+      }
+
+      function assertEqual(actual, expected, label) {
+        if (actual !== expected) {
+          throw new Error((label || "Assertion") + ": expected " + JSON.stringify(expected) + ", got " + JSON.stringify(actual));
+        }
+      }
+
+      test("sortByTime orders scenes chronologically and puts invalid times last", function () {
+        var sorted = L.sortByTime([
+          { number: "3", time: "14:00" },
+          { number: "1", time: "08:30" },
+          { number: "bad", time: "" },
+          { number: "2", time: "09:15" }
+        ], "time");
+        assertEqual(sorted[0].number, "1", "first");
+        assertEqual(sorted[1].number, "2", "second");
+        assertEqual(sorted[2].number, "3", "third");
+        assertEqual(sorted[3].number, "bad", "invalid last");
+      });
+
+      test("encodeSheetToHash and decodeSheetFromHash round-trip non-English text", function () {
+        var sheet = {
+          shoot: { date: "2026-12-20", location: "渋谷スタジオ / Café Étoile", generalCall: "07:30" },
+          scenes: [{ id: "s1", number: "1A", description: "مشهد ليلي 🎬", time: "09:00" }],
+          cast: [{ id: "c1", name: "José García", character: "田中", callTime: "08:00" }]
+        };
+        var hash = L.encodeSheetToHash(sheet);
+        var decoded = L.decodeSheetFromHash(hash);
+        assertEqual(decoded.ok, true, "decode ok");
+        assertEqual(decoded.data.shoot.location, sheet.shoot.location, "location");
+        assertEqual(decoded.data.scenes[0].description, sheet.scenes[0].description, "scene desc");
+        assertEqual(decoded.data.cast[0].character, sheet.cast[0].character, "cast char");
+      });
+
+      test("decodeSheetFromHash rejects broken hashes safely", function () {
+        assertEqual(L.decodeSheetFromHash("").ok, false, "empty hash");
+        assertEqual(L.decodeSheetFromHash("#wrong=123").ok, false, "wrong prefix");
+        assertEqual(L.decodeSheetFromHash("#s=not-valid-base64!!!").ok, false, "bad base64");
+        assertEqual(L.decodeSheetFromHash("#s=e30").ok, true, "empty object normalizes");
+      });
+
+      test("normalizeSheet rejects non-objects and validation catches missing fields", function () {
+        assertEqual(L.normalizeSheet(null), null, "null");
+        assertEqual(L.normalizeSheet(["a"]), null, "array");
+        assertEqual(L.validateShoot({ date: "", location: "Studio", generalCall: "08:00" }) !== "", true, "missing date");
+        assertEqual(L.validateScene({ number: "1", description: "", time: "09:00" }) !== "", true, "missing desc");
+        assertEqual(L.validateCast({ name: "A", character: "B", callTime: "99:99" }) !== "", true, "bad time");
+      });
+
+      test("parseSceneLines handles commas inside descriptions and reports bad lines", function () {
+        var input = [
+          "12, Kitchen argument, 09:30",
+          "",
+          "14, Rainy street, part 2, with extras, 11:15",
+          "15, Missing time",
+          "16, Bad time, 25:99"
+        ].join("\n");
+        var res = L.parseSceneLines(input);
+        assertEqual(res.scenes.length, 2, "valid count");
+        assertEqual(res.scenes[0].number, "12", "scene 12 number");
+        assertEqual(res.scenes[1].description, "Rainy street, part 2, with extras", "comma description");
+        assertEqual(res.scenes[1].time, "11:15", "scene 14 time");
+        assertEqual(res.errors.length, 2, "error count");
+      });
+
+      var resultsEl = document.getElementById("results");
+      var summaryEl = document.getElementById("summary");
+      var passed = 0;
+
+      tests.forEach(function (t) {
+        var li = document.createElement("li");
+        try {
+          t.fn();
+          passed++;
+          li.textContent = "PASS: " + t.name;
+          li.className = "pass";
+        } catch (err) {
+          li.textContent = "FAIL: " + t.name + " -> " + err.message;
+          li.className = "fail";
+        }
+        resultsEl.appendChild(li);
+      });
+
+      summaryEl.textContent = passed + " / " + tests.length + " tests passed";
+      summaryEl.className = "summary " + (passed === tests.length ? "pass" : "fail");
+    })();
+  </script>
+</body>
+</html>
