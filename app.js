@@ -13,7 +13,6 @@
 
   var els = {
     sharedBanner: document.getElementById("sharedBanner"),
-    createOwnLink: document.getElementById("createOwnLink"),
     statusMessage: document.getElementById("statusMessage"),
     editorSection: document.getElementById("editorSection"),
 
@@ -449,11 +448,6 @@
     saveToStorage();
     renderCallSheet();
     showStatus("Sheet cleared.", "success");
-  });
-
-  els.createOwnLink.addEventListener("click", function (e) {
-    e.preventDefault();
-    window.location.hash = "";
   });
 
   window.addEventListener("hashchange", loadRoute);
