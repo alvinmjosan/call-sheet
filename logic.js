@@ -107,6 +107,18 @@
     return "";
   }
 
+  // Convert "HH:MM" (24h) to "h:MM AM/PM" for display in the call sheet.
+  function formatTime12h(timeStr) {
+    var clean = asText(timeStr);
+    if (!isValidTime(clean)) return clean || "—";
+    var parts = clean.split(":");
+    var hours24 = Number(parts[0]);
+    var minutes = parts[1];
+    var period = hours24 >= 12 ? "PM" : "AM";
+    var hours12 = hours24 % 12 || 12;
+    return hours12 + ":" + minutes + " " + period;
+  }
+
   // Convert "HH:MM" to minutes since midnight; invalid/missing times sort last.
   function timeToMinutes(timeStr) {
     if (!isValidTime(timeStr)) return 9999;
@@ -234,6 +246,7 @@
     validateScene: validateScene,
     validateCast: validateCast,
     sortByTime: sortByTime,
+    formatTime12h: formatTime12h,
     encodeSheetToHash: encodeSheetToHash,
     decodeSheetFromHash: decodeSheetFromHash,
     parseSceneLines: parseSceneLines

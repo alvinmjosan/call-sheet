@@ -109,6 +109,14 @@
         assertEqual(res.errors.length, 2, "error count");
       });
 
+      test("formatTime12h converts 24-hour times to AM/PM", function () {
+        assertEqual(L.formatTime12h("00:21"), "12:21 AM", "midnight");
+        assertEqual(L.formatTime12h("09:30"), "9:30 AM", "morning");
+        assertEqual(L.formatTime12h("12:01"), "12:01 PM", "noon");
+        assertEqual(L.formatTime12h("17:45"), "5:45 PM", "evening");
+        assertEqual(L.formatTime12h(""), "—", "empty");
+      });
+
       var resultsEl = document.getElementById("results");
       var summaryEl = document.getElementById("summary");
       var passed = 0;

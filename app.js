@@ -138,7 +138,7 @@
       var top = document.createElement("div");
       var timeSpan = document.createElement("span");
       timeSpan.className = "sheet-item-time";
-      timeSpan.textContent = scene.time || "—";
+      timeSpan.textContent = L.formatTime12h(scene.time);
 
       var titleSpan = document.createElement("span");
       titleSpan.className = "sheet-item-title";
@@ -208,7 +208,7 @@
       var top = document.createElement("div");
       var timeSpan = document.createElement("span");
       timeSpan.className = "sheet-item-time";
-      timeSpan.textContent = member.callTime || "—";
+      timeSpan.textContent = L.formatTime12h(member.callTime);
 
       var titleSpan = document.createElement("span");
       titleSpan.className = "sheet-item-title";
@@ -259,7 +259,7 @@
   function renderCallSheet() {
     els.viewDate.textContent = state.sheet.shoot.date || "—";
     els.viewLocation.textContent = state.sheet.shoot.location || "—";
-    els.viewCall.textContent = state.sheet.shoot.generalCall || "—";
+    els.viewCall.textContent = L.formatTime12h(state.sheet.shoot.generalCall);
     renderScenes();
     renderCast();
   }
