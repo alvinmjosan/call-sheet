@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Call Sheet</title>
-  <link rel="stylesheet" href="style.css?v=6">
-  <script defer src="logic.js?v=6"></script>
-  <script defer src="app.js?v=6"></script>
+  <link rel="stylesheet" href="style.css?v=7">
+  <script defer src="logic.js?v=7"></script>
+  <script defer src="app.js?v=7"></script>
 </head>
 <body>
   <header class="app-header no-print">
@@ -98,17 +98,17 @@
           </div>
           <div class="btn-row">
             <button id="sceneSubmitBtn" type="submit" class="btn btn-primary">Add Scene</button>
+            <button id="pasteToggleBtn" type="button" class="btn btn-secondary" aria-expanded="false">Paste scene list</button>
             <button id="sceneCancelBtn" type="button" class="btn btn-secondary" hidden>Cancel Edit</button>
           </div>
         </form>
 
-        <details class="paste-details">
-          <summary>Paste scene list</summary>
+        <div id="pastePanel" class="paste-panel" hidden>
           <p class="hint">One scene per line: <code>scene, description, HH:MM</code> (descriptions may include commas).</p>
           <textarea id="pasteScenesBox" rows="4" placeholder="12, Kitchen argument, 09:30&#10;14, Rainy street, part 2, 11:15"></textarea>
           <button id="pasteScenesBtn" type="button" class="btn btn-secondary">Add Pasted Scenes</button>
           <div id="pasteErrors" class="paste-errors" hidden></div>
-        </details>
+        </div>
       </div>
 
       <div class="card">

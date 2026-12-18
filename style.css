@@ -226,18 +226,10 @@ textarea {
   color: #145c2e;
 }
 
-.paste-details {
+.paste-panel {
   margin-top: 14px;
   border-top: 1px solid #e5e8ee;
   padding-top: 12px;
-}
-
-.paste-details summary {
-  cursor: pointer;
-  font-weight: 600;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
 }
 
 .hint {

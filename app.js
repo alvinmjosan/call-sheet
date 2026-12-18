@@ -27,6 +27,8 @@
     sceneSubmitBtn: document.getElementById("sceneSubmitBtn"),
     sceneCancelBtn: document.getElementById("sceneCancelBtn"),
 
+    pasteToggleBtn: document.getElementById("pasteToggleBtn"),
+    pastePanel: document.getElementById("pastePanel"),
     pasteScenesBox: document.getElementById("pasteScenesBox"),
     pasteScenesBtn: document.getElementById("pasteScenesBtn"),
     pasteErrors: document.getElementById("pasteErrors"),
@@ -339,6 +341,12 @@
   });
 
   els.sceneCancelBtn.addEventListener("click", resetSceneForm);
+
+  els.pasteToggleBtn.addEventListener("click", function () {
+    var isHidden = els.pastePanel.hidden;
+    els.pastePanel.hidden = !isHidden;
+    els.pasteToggleBtn.setAttribute("aria-expanded", String(isHidden));
+  });
 
   els.pasteScenesBtn.addEventListener("click", function () {
     var result = L.parseSceneLines(els.pasteScenesBox.value);
