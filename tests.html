@@ -93,19 +93,20 @@
         assertEqual(L.validateCast({ name: "A", character: "B", callTime: "99:99" }) !== "", true, "bad time");
       });
 
-      test("parseSceneLines handles commas inside descriptions and reports bad lines", function () {
+      test("parseSceneLines handles commas inside descriptions, 12h AM/PM, and reports bad lines", function () {
         var input = [
-          "12, Kitchen argument, 09:30",
+          "12, Kitchen argument, 9:30 AM",
           "",
-          "14, Rainy street, part 2, with extras, 11:15",
+          "14, Rainy street, part 2, with extras, 1:15 PM",
           "15, Missing time",
-          "16, Bad time, 25:99"
+          "16, Bad time, 13:00 PM"
         ].join("\n");
         var res = L.parseSceneLines(input);
         assertEqual(res.scenes.length, 2, "valid count");
         assertEqual(res.scenes[0].number, "12", "scene 12 number");
+        assertEqual(res.scenes[0].time, "09:30", "scene 12 time");
         assertEqual(res.scenes[1].description, "Rainy street, part 2, with extras", "comma description");
-        assertEqual(res.scenes[1].time, "11:15", "scene 14 time");
+        assertEqual(res.scenes[1].time, "13:15", "scene 14 time");
         assertEqual(res.errors.length, 2, "error count");
       });
 

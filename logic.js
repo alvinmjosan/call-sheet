@@ -185,9 +185,9 @@
     }
   }
 
-  // Parse lines like "12, Kitchen argument, 09:30" (descriptions may contain commas).
+  // Parse lines like "12, Kitchen argument, 9:30 AM" (descriptions may contain commas).
   function parseSceneLines(text) {
-    var lines = String(text || "").split(/\r?\n/);
+    var lines = String(text || "").split(/\r\n|\r|\n/);
     var scenes = [];
     var errors = [];
 
@@ -201,7 +201,7 @@
         errors.push({
           lineNumber: i + 1,
           text: rawLine,
-          reason: "Expected: scene, description, HH:MM"
+          reason: "Expected: scene, description, time (e.g. 9:30 AM)"
         });
         continue;
       }
@@ -210,11 +210,27 @@
       var description = rawLine.slice(firstComma + 1, lastComma).trim();
       var timeRaw = rawLine.slice(lastComma + 1).trim();
 
-      // Allow single-digit hour like "9:30" and normalize to "09:30".
-      var timeMatch = /^(\d{1,2}):(\d{2})$/.exec(timeRaw);
-      var time = timeMatch
-        ? (timeMatch[1].length === 1 ? "0" + timeMatch[1] : timeMatch[1]) + ":" + timeMatch[2]
-        : timeRaw;
+      // Accept 12-hour "9:30 AM" / "1:15 pm" / "9 AM" or 24-hour "14:30".
+      var timeMatch = /^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$/i.exec(timeRaw);
+      var time = "";
+      if (timeMatch) {
+        var hours = Number(timeMatch[1]);
+        var hasMinutes = timeMatch[2] !== undefined;
+        var minutes = hasMinutes ? Number(timeMatch[2]) : 0;
+        var period = timeMatch[3] ? timeMatch[3].toLowerCase() : "";
+
+        if (minutes >= 0 && minutes <= 59) {
+          if (period) {
+            if (hours >= 1 && hours <= 12) {
+              if (period === "am" && hours === 12) hours = 0;
+              if (period === "pm" && hours !== 12) hours += 12;
+              time = (hours < 10 ? "0" + hours : String(hours)) + ":" + (minutes < 10 ? "0" + minutes : String(minutes));
+            }
+          } else if (hasMinutes && hours >= 0 && hours <= 23) {
+            time = (hours < 10 ? "0" + hours : String(hours)) + ":" + (minutes < 10 ? "0" + minutes : String(minutes));
+          }
+        }
+      }
 
       var candidate = {
         id: createId(),
